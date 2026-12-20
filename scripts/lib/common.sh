@@ -216,7 +216,7 @@ wait_until() {
 #       因此这里直接读取 /proc/*/cmdline，Docker 与 NS 两种后端均可用。
 daemon_running() {
   local node="$1" pattern="$2"
-  node_exec "$node" "for f in /proc/[0-9]*/cmdline; do [ -r \"\$f\" ] || continue; c=\$(tr '\\0' ' ' < \"\$f\" 2>/dev/null) || continue; printf '%s\\n' \"\$c\" | grep -qE '$pattern' && exit 0; done; exit 1"
+  node_exec "$node" "for f in /proc/[0-9]*/cmdline; do [ -r \"\$f\" ] || continue; p=\$(basename \$(dirname \"\$f\")); kill -0 \"\$p\" 2>/dev/null || continue; c=\$(tr '\\0' ' ' < \"\$f\" 2>/dev/null) || continue; printf '%s\\n' \"\$c\" | grep -qE '$pattern' && exit 0; done; exit 1"
 }
 
 # 幂等启动 Hadoop 守护进程
@@ -248,14 +248,25 @@ stop_hadoop_daemon() {
 }
 
 # ZooKeeper 启动（幂等）
+# 说明：zkServer.sh start 在启动 1 秒后立刻用 ps 检查 PID，受限快照 /proc 下可能误报
+#       FAILED TO START（进程实际已拉起），因此以 2181 端口的 ruok=imok 为最终判据。
 zk_start() {
-  local node="$1"
+  local node="$1" i
   if node_exec "$node" 'echo ruok | nc -w 1 127.0.0.1 2181 2>/dev/null | grep -q imok' >/dev/null 2>&1; then
     log "$node: ZooKeeper 已在运行"
-  else
-    log "$node: 启动 ZooKeeper"
-    node_exec "$node" 'export ZOO_LOG_DIR=/data/zookeeper/logs ZK_SERVER_HEAP=128 SERVER_JVMFLAGS="-Xms64m -Xmx128m -XX:+UseSerialGC"; /opt/zookeeper/bin/zkServer.sh start'
+    return 0
   fi
+  log "$node: 启动 ZooKeeper"
+  node_exec "$node" 'export ZOO_LOG_DIR=/data/zookeeper/logs ZK_SERVER_HEAP=128 SERVER_JVMFLAGS="-Xms64m -Xmx128m -XX:+UseSerialGC"; /opt/zookeeper/bin/zkServer.sh start' || true
+  for i in $(seq 1 30); do
+    if node_exec "$node" 'echo ruok | nc -w 1 127.0.0.1 2181 2>/dev/null | grep -q imok' >/dev/null 2>&1; then
+      log "$node: ZooKeeper 已就绪（${i}s）"
+      return 0
+    fi
+    sleep 1
+  done
+  warn "$node: ZooKeeper 未就绪，检查 /data/zookeeper/logs"
+  return 1
 }
 
 zk_stop() {

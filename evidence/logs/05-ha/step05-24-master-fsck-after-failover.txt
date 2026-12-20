@@ -1,0 +1,10 @@
+[root@master ~]# hdfs fsck /exam/wordcount/input/sample.txt -files -blocks -locations 2>&1 | grep -E 'replicated:|Under-replicated|Average block replication|Status:|HEALTHY'; echo '--- HA state ---'; hdfs haadmin -getAllServiceState
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  OK
+Status: HEALTHY
+ Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	3.0
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+--- HA state ---
+master:8020                                        standby   
+worker1:8020                                       active    
+[root@master ~]# 

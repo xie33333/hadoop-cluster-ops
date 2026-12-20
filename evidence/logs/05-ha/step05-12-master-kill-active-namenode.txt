@@ -1,0 +1,11 @@
+[root@master ~]# PID=$(jps -l | awk '$2=="org.apache.hadoop.hdfs.server.namenode.NameNode"{print $1}'); echo "kill -9 Active NameNode PID=$PID at $(date '+%T')"; kill -9 $PID; sleep 2; echo '--- jps after kill ---'; jps -l | grep -v Jps | sort -k2
+kill -9 Active NameNode PID=13661 at 11:54:39
+--- jps after kill ---
+1260 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+63696 org.apache.hadoop.hdfs.server.datanode.DataNode
+55731 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+19882 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+9277 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+6120 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+53809 org.apache.zookeeper.server.quorum.QuorumPeerMain
+[root@master ~]# 

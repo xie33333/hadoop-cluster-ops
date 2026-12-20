@@ -69,7 +69,7 @@ done
 # 4. SSH 全互信（每节点独立密钥，公钥互相追加；重复执行不产生重复行）
 log "配置 SSH 免密登录..."
 for n in $NODES; do
-  node_exec "$n" 'test -f /root/.ssh/id_rsa || ssh-keygen -t rsa -b 4096 -N "" -f /root/.ssh/id_rsa -q; chmod 600 /root/.ssh/id_rsa; touch /root/.ssh/authorized_keys; chmod 600 /root/.ssh/authorized_keys'
+  node_exec "$n" 'test -f /root/.ssh/id_rsa || ssh-keygen -t rsa -b 4096 -m PEM -N "" -f /root/.ssh/id_rsa -q; chmod 600 /root/.ssh/id_rsa; touch /root/.ssh/authorized_keys; chmod 600 /root/.ssh/authorized_keys'
 done
 for n in $NODES; do
   pub="$(node_exec "$n" 'cat /root/.ssh/id_rsa.pub')"

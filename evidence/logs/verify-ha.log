@@ -1,0 +1,112 @@
+===== HA 验证时间：2026-12-20 11:51:04 +08 =====
+----- zkServer.sh status @ master -----
+ZooKeeper JMX enabled by default
+Using config: /opt/zookeeper/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+----- jps -l @ master -----
+63696 org.apache.hadoop.hdfs.server.datanode.DataNode
+53809 org.apache.zookeeper.server.quorum.QuorumPeerMain
+55731 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+43060 org.apache.hadoop.hdfs.server.namenode.NameNode
+57192 jdk.jcmd/sun.tools.jps.Jps
+6120 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+19882 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+1260 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+9277 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+----- zkServer.sh status @ worker1 -----
+ZooKeeper JMX enabled by default
+Using config: /opt/zookeeper/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+----- jps -l @ worker1 -----
+1315 org.apache.hadoop.hdfs.server.datanode.DataNode
+54531 org.apache.zookeeper.server.quorum.QuorumPeerMain
+52152 org.apache.hadoop.hdfs.server.namenode.NameNode
+59193 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+57741 jdk.jcmd/sun.tools.jps.Jps
+13150 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+2814 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+----- zkServer.sh status @ worker2 -----
+ZooKeeper JMX enabled by default
+Using config: /opt/zookeeper/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+----- jps -l @ worker2 -----
+16564 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+58308 jdk.jcmd/sun.tools.jps.Jps
+3353 org.apache.hadoop.hdfs.server.datanode.DataNode
+64077 org.apache.zookeeper.server.quorum.QuorumPeerMain
+4702 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+----- ZooKeeper Mode 汇总 -----
+master Mode: follower
+worker1 Mode: leader
+worker2 Mode: follower
+[PASS] ZooKeeper 3 节点中有 1 leader + 2 follower
+[PASS] master 运行 JournalNode
+[PASS] worker1 运行 JournalNode
+[PASS] worker2 运行 JournalNode
+初始状态：nn1(master)=active  nn2(worker1)=standby
+当前 Active=nn1@master，Standby=nn2@worker1
+故障注入：2026-12-20 11:51:19 在 master kill -9 NameNode PID=43060
+切换结果：2026-12-20 11:51:23  nn2@worker1 状态=active
+[PASS] 故障后旧 Active 节点已无 NameNode 进程
+[PASS] Standby 已自动切换为 Active
+----- 故障节点 jps -l @ master -----
+63696 org.apache.hadoop.hdfs.server.datanode.DataNode
+53809 org.apache.zookeeper.server.quorum.QuorumPeerMain
+55731 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+376 jdk.jcmd/sun.tools.jps.Jps
+6120 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+19882 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+1260 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+9277 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+----- 新 Active NameNode 日志（状态切换） @ worker1 -----
+----- 新 Active ZKFC 日志 @ worker1 -----
+2026-12-20 11:29:50,440 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to standby state
+2026-12-20 11:49:27,129 INFO org.apache.hadoop.ha.SshFenceByTcpPort: Verified that the service is down.
+2026-12-20 11:49:27,130 INFO org.apache.hadoop.ha.NodeFencer: ====== Fencing successful by method org.apache.hadoop.ha.SshFenceByTcpPort(null) ======
+2026-12-20 11:49:27,146 INFO org.apache.hadoop.ha.ZKFailoverController: Trying to make NameNode at worker1/172.30.0.11:8020 active...
+2026-12-20 11:49:28,077 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to active state
+2026-12-20 11:50:39,252 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to standby state
+2026-12-20 11:51:21,280 INFO org.apache.hadoop.ha.SshFenceByTcpPort: Verified that the service is down.
+2026-12-20 11:51:21,281 INFO org.apache.hadoop.ha.NodeFencer: ====== Fencing successful by method org.apache.hadoop.ha.SshFenceByTcpPort(null) ======
+2026-12-20 11:51:21,293 INFO org.apache.hadoop.ha.ZKFailoverController: Trying to make NameNode at worker1/172.30.0.11:8020 active...
+2026-12-20 11:51:21,656 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to active state
+----- ZooKeeper 中 ActiveStandbyElectorLock 内容 -----
+[zk: localhost:2181(CONNECTED) 0] get /hadoop-ha/mycluster/ActiveStandbyElectorLock
+
+	myclusternn2worker1 �>(�>
+[zk: localhost:2181(CONNECTED) 1] 2026-12-20 11:51:37,275 [myid:] - INFO  [main:ServiceUtils@45] - Exiting JVM with code 0
+[PASS] 新 Active NameNode 日志出现状态切换记录
+[PASS] 新 Active ZKFC 日志出现 ACTIVE 记录
+----- hdfs dfs -touchz /exam/ha-failover-proof.txt -----
+----- hdfs dfs -ls /exam -----
+Found 2 items
+-rw-r--r--   3 root supergroup         21 2026-12-20 11:52 /exam/ha-failover-proof.txt
+drwxr-xr-x   - root supergroup          0 2026-12-20 11:33 /exam/wordcount
+----- hdfs dfs -cat /exam/wordcount/output/part-r-00000 | head -----
+active	1
+datanode	2
+failover	1
+ha	2
+hadoop	9
+hdfs	4
+[PASS] 切换后仍可写 HDFS（/exam/ha-failover-proof.txt）
+[PASS] 切换后仍可读 WordCount 结果（hadoop=9）
+----- 回归后 jps -l @ master -----
+63696 org.apache.hadoop.hdfs.server.datanode.DataNode
+53809 org.apache.zookeeper.server.quorum.QuorumPeerMain
+55731 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+18116 jdk.jcmd/sun.tools.jps.Jps
+6120 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+19882 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+1260 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+13661 org.apache.hadoop.hdfs.server.namenode.NameNode
+9277 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+----- 回归后状态：nn1=standby  nn2=active -----
+nn1=standby
+nn2=active
+[PASS] 旧 Active 已以 Standby 回归
+[PASS] 新 Active 保持 Active
+===== 结果：PASS=12 FAIL=0 =====

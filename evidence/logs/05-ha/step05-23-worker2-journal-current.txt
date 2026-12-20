@@ -1,0 +1,12 @@
+[root@worker2 ~]# ls -lh /data/hadoop/journal/mycluster/current/ | tail -10
+-rw-r--r-- 1 root root   42 Dec 20 11:50 edits_0000000000000000112-0000000000000000113
+-rw-r--r-- 1 root root 1.0M Dec 20 11:50 edits_0000000000000000114-0000000000000000114
+-rw-r--r-- 1 root root  969 Dec 20 11:53 edits_0000000000000000115-0000000000000000125
+-rw-r--r-- 1 root root 1.0M Dec 20 11:54 edits_0000000000000000126-0000000000000000126
+-rw-r--r-- 1 root root  686 Dec 20 11:55 edits_0000000000000000127-0000000000000000135
+-rw-r--r-- 1 root root   42 Dec 20 11:55 edits_0000000000000000136-0000000000000000137
+-rw-r--r-- 1 root root 1.0M Dec 20 11:55 edits_inprogress_0000000000000000138
+-rw-r--r-- 1 root root    2 Dec 20 11:54 last-promised-epoch
+-rw-r--r-- 1 root root    2 Dec 20 11:54 last-writer-epoch
+drwxr-xr-x 2 root root 4.0K Dec 20 11:54 paxos
+[root@worker2 ~]# 

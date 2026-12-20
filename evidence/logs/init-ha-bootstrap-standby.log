@@ -1,0 +1,12 @@
+=====================================================
+About to bootstrap Standby ID nn2 from:
+           Nameservice ID: mycluster
+        Other Namenode ID: nn1
+  Other NN's HTTP address: http://master:9870
+  Other NN's IPC  address: master/172.30.0.10:8020
+             Namespace ID: 1653094710
+            Block pool ID: BP-2057762606-172.30.0.10-1797736907874
+               Cluster ID: cluster-hadoop-ha
+           Layout version: -66
+       isUpgradeFinalized: true
+=====================================================

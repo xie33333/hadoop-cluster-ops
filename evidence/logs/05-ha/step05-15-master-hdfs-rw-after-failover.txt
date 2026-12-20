@@ -1,0 +1,10 @@
+[root@master ~]# echo "write after failover at $(date '+%F %T')" > /tmp/ha-proof.txt; hdfs dfs -put -f /tmp/ha-proof.txt /exam/ha-failover-proof.txt; hdfs dfs -ls /exam; echo '--- read WordCount result ---'; hdfs dfs -cat /exam/wordcount/output/part-r-00000 | grep -E 'hadoop|hdfs|zookeeper|集群'
+Found 2 items
+-rw-r--r--   3 root supergroup         44 2026-12-20 11:55 /exam/ha-failover-proof.txt
+drwxr-xr-x   - root supergroup          0 2026-12-20 11:33 /exam/wordcount
+--- read WordCount result ---
+hadoop	9
+hdfs	4
+zookeeper	3
+集群	2
+[root@master ~]# 

@@ -1,0 +1,11 @@
+[root@master ~]# for h in master worker1 worker2; do echo "=== $h ==="; ssh -o BatchMode=yes $h 'export ZOO_LOG_DIR=/data/zookeeper/logs; /opt/zookeeper/bin/zkServer.sh status 2>&1 | grep -E "Mode:|Client port"'; done
+=== master ===
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+=== worker1 ===
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+=== worker2 ===
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+[root@master ~]# 

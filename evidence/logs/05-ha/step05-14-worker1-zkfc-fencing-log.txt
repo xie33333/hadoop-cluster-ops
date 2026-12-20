@@ -1,0 +1,10 @@
+[root@worker1 ~]# grep -E 'Verified that the service is down|Fencing successful|Writing znode|Trying to make NameNode|Successfully transitioned NameNode' /data/hadoop/logs/hadoop-root-zkfc-worker1.log | tail -8
+2026-12-20 11:51:21,293 INFO org.apache.hadoop.ha.ZKFailoverController: Trying to make NameNode at worker1/172.30.0.11:8020 active...
+2026-12-20 11:51:21,656 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to active state
+2026-12-20 11:53:06,204 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to standby state
+2026-12-20 11:54:41,864 INFO org.apache.hadoop.ha.SshFenceByTcpPort: Verified that the service is down.
+2026-12-20 11:54:41,864 INFO org.apache.hadoop.ha.NodeFencer: ====== Fencing successful by method org.apache.hadoop.ha.SshFenceByTcpPort(null) ======
+2026-12-20 11:54:41,864 INFO org.apache.hadoop.ha.ActiveStandbyElector: Writing znode /hadoop-ha/mycluster/ActiveBreadCrumb to indicate that the local node is the most recent active...
+2026-12-20 11:54:41,868 INFO org.apache.hadoop.ha.ZKFailoverController: Trying to make NameNode at worker1/172.30.0.11:8020 active...
+2026-12-20 11:54:42,083 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at worker1/172.30.0.11:8020 to active state
+[root@worker1 ~]# 

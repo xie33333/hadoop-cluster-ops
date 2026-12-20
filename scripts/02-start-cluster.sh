@@ -20,8 +20,9 @@ NM_PATTERN='[o]rg.apache.hadoop.yarn.server.nodemanager.NodeManager'
 JHS_PATTERN='[o]rg.apache.hadoop.mapreduce.v2.hs.JobHistoryServer'
 
 rpc_ready() {
-  local node="$1"
-  node_exec "$node" 'hdfs dfsadmin -safemode get' >/dev/null 2>&1
+  # 用 TCP 8020 端口探测代替 hdfs dfsadmin：NN 未就绪时 RPC 客户端会重试 45s，探测会拖慢启动
+  local node="$1" ip; ip="$(node_ip "$node")"
+  node_exec "$node" "timeout 2 bash -c '</dev/tcp/$ip/8020' >/dev/null 2>&1"
 }
 
 start_datanodes_and_yarn() {

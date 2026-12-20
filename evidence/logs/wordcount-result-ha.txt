@@ -1,0 +1,16 @@
+active	1
+datanode	2
+failover	1
+ha	2
+hadoop	9
+hdfs	4
+journalnode	2
+mapreduce	2
+namenode	4
+standby	1
+wordcount	1
+yarn	2
+zkfc	1
+zookeeper	3
+运维	2
+集群	2

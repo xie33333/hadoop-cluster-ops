@@ -1,0 +1,7 @@
+[root@master ~]# hdfs haadmin -getAllServiceState; echo '--- safemode / datanodes ---'; hdfs dfsadmin -safemode get 2>&1 | tail -1; hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|Dead datanodes'
+master:8020                                        active    
+worker1:8020                                       standby   
+--- safemode / datanodes ---
+Safe mode is OFF in worker1/172.30.0.11:8020
+Live datanodes (3):
+[root@master ~]# 

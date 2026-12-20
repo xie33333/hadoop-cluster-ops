@@ -1,0 +1,10 @@
+[root@master ~]# jps -l | grep -v Jps | sort -k2
+1260 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+63696 org.apache.hadoop.hdfs.server.datanode.DataNode
+13661 org.apache.hadoop.hdfs.server.namenode.NameNode
+55731 org.apache.hadoop.hdfs.tools.DFSZKFailoverController
+19882 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+9277 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+6120 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+53809 org.apache.zookeeper.server.quorum.QuorumPeerMain
+[root@master ~]# 

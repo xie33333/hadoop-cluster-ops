@@ -1,0 +1,6 @@
+2026-12-20 11:21:41,544 WARN zookeeper.ClientCnxn: An exception was thrown while closing send thread for session 0x300006d67c30000.
+EndOfStreamException: Unable to read additional data from server sessionid 0x300006d67c30000, likely server has closed socket
+	at org.apache.zookeeper.ClientCnxnSocketNIO.doIO(ClientCnxnSocketNIO.java:77)
+	at org.apache.zookeeper.ClientCnxnSocketNIO.doTransport(ClientCnxnSocketNIO.java:350)
+	at org.apache.zookeeper.ClientCnxn$SendThread.run(ClientCnxn.java:1290)
+2026-12-20 11:21:41,655 WARN ha.ActiveStandbyElector: Ignoring stale result from old client with sessionId 0x300006d67c30000

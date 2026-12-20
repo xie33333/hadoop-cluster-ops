@@ -1,0 +1,10 @@
+[root@worker1 ~]# date '+%F %T'; echo -n 'nn2 state: '; hdfs haadmin -getServiceState nn2; echo '--- NameNode transition log ---'; grep -E 'Stopping services started for standby state|Starting services required for active state|Catching up to latest edits' /data/hadoop/logs/hadoop-root-namenode-worker1.log | tail -5
+2026-12-20 11:54:48
+nn2 state: active
+--- NameNode transition log ---
+2026-12-20 11:51:21,305 INFO org.apache.hadoop.hdfs.server.namenode.FSNamesystem: Starting services required for active state
+2026-12-20 11:51:21,472 INFO org.apache.hadoop.hdfs.server.namenode.FSNamesystem: Catching up to latest edits from old active before taking over writer role in edits logs
+2026-12-20 11:54:41,871 INFO org.apache.hadoop.hdfs.server.namenode.FSNamesystem: Stopping services started for standby state
+2026-12-20 11:54:41,873 INFO org.apache.hadoop.hdfs.server.namenode.FSNamesystem: Starting services required for active state
+2026-12-20 11:54:41,976 INFO org.apache.hadoop.hdfs.server.namenode.FSNamesystem: Catching up to latest edits from old active before taking over writer role in edits logs
+[root@worker1 ~]# 

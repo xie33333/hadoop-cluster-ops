@@ -87,12 +87,12 @@ check "Standby 已自动切换为 Active" bash -c "source '$ROOT/scripts/lib/com
   echo "----- 新 Active NameNode 日志（状态切换） @ $STANDBY_NODE -----"
   node_exec "$STANDBY_NODE" "grep -E 'HA State Transition|Transitioned to active|Becoming active|ACTIVE' /data/hadoop/logs/hadoop-root-namenode-${STANDBY_NODE}.log | tail -12"
   echo "----- 新 Active ZKFC 日志 @ $STANDBY_NODE -----"
-  node_exec "$STANDBY_NODE" "grep -E 'ACTIVE|active|State change|State Change|Trying to make' /data/hadoop/logs/hadoop-root-zkfc-${STANDBY_NODE}.log | tail -12"
+  node_exec "$STANDBY_NODE" "grep -E 'Fencing successful|Successfully transitioned NameNode|Trying to make NameNode|Verified that the service is down' /data/hadoop/logs/hadoop-root-zkfc-${STANDBY_NODE}.log | tail -12"
   echo "----- ZooKeeper 中 ActiveStandbyElectorLock 内容 -----"
   node_exec "$MASTER_HOST" "echo get /hadoop-ha/mycluster/ActiveStandbyElectorLock | /opt/zookeeper/bin/zkCli.sh -server localhost:2181 2>/dev/null | tail -4"
 } >> "$LOG" 2>&1
-check "新 Active NameNode 日志出现状态切换记录" bash -c "source '$ROOT/scripts/lib/common.sh'; node_exec '$STANDBY_NODE' \"grep -qE 'HA State Transition|Transitioned to active|Becoming active' /data/hadoop/logs/hadoop-root-namenode-${STANDBY_NODE}.log\""
-check "新 Active ZKFC 日志出现 ACTIVE 记录" bash -c "source '$ROOT/scripts/lib/common.sh'; node_exec '$STANDBY_NODE' \"grep -qE 'ACTIVE|State change' /data/hadoop/logs/hadoop-root-zkfc-${STANDBY_NODE}.log\""
+check "新 Active NameNode 日志出现状态切换记录" bash -c "source '$ROOT/scripts/lib/common.sh'; node_exec '$STANDBY_NODE' \"grep -qE 'Starting services required for active state|HA State Transition|Transitioned to active|Becoming active' /data/hadoop/logs/hadoop-root-namenode-${STANDBY_NODE}.log\""
+check "新 Active ZKFC 日志出现 ACTIVE 记录" bash -c "source '$ROOT/scripts/lib/common.sh'; node_exec '$STANDBY_NODE' \"grep -qE 'Successfully transitioned NameNode.*to active state|Fencing successful|Trying to make NameNode' /data/hadoop/logs/hadoop-root-zkfc-${STANDBY_NODE}.log\""
 
 # ---------- 3. 故障切换后 HDFS 可读写 ----------
 log "3/4 验证切换后 HDFS 读写..."

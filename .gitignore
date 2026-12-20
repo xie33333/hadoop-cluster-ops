@@ -1,0 +1,13 @@
+# 运行期状态与渲染出的配置（由脚本生成，不入库）
+.state/
+# 安装包体积大，按 docker/CHECKSUMS.sha512 校验后通过 docker/build.sh 下载/构建
+build/*.tar.gz
+build/*.tgz
+# Python 缓存
+__pycache__/
+*.pyc
+# 临时文件
+*.tmp
+.DS_Store
+# 截图渲染临时目录
+scripts/tools/.render_tmp/

@@ -55,7 +55,7 @@ fi
 
 # 启动 nn1（此时尚未启动 ZKFC，nn1 处于 standby，可响应 RPC 供 bootstrapStandby 拉取元数据）
 start_hadoop_daemon "$MASTER_HOST" hdfs namenode "$NN_PATTERN"
-nn1_ready() { node_exec "$MASTER_HOST" 'hdfs haadmin -getServiceState nn1' >/dev/null 2>&1; }
+nn1_ready() { node_exec "$MASTER_HOST" "timeout 2 bash -c '</dev/tcp/$MASTER_IP/8020' >/dev/null 2>&1"; }
 wait_until 90 "nn1 RPC 可访问" nn1_ready || die "nn1 未启动，检查 /data/hadoop/logs/hadoop-root-namenode-master.log"
 
 log "5/5 在 worker1 执行 bootstrapStandby 同步 nn2 元数据..."

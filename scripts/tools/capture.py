@@ -254,6 +254,40 @@ def cmd_shot(args):
         print(f"WARN: command exited {rc}; output:\n{clean_out[:800]}", file=sys.stderr)
 
 
+def cmd_host(args):
+    """在宿主机（仓库根目录）执行命令并渲染终端截图，用于展示容器化定义与校验。"""
+    p = subprocess.run(["bash", "-lc", args.cmd], cwd=str(ROOT),
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    rc = p.returncode
+    output = strip_ansi(p.stdout).rstrip("\n")
+    host = subprocess.run(["hostname"], stdout=subprocess.PIPE, text=True).stdout.strip()
+    prompt = f"[root@{host} hadoop-cluster-ops]# "
+    lines = [prompt + args.cmd]
+    if output:
+        lines.extend(output.split("\n"))
+    if rc != 0:
+        lines.append(f"[exit code: {rc}]")
+    lines.append(prompt)
+    text = "\n".join(lines)
+    name = args.name if args.name.startswith("step") else (f"step{args.fig}-{args.name}" if args.fig else args.name)
+    png = SHOT_ROOT / args.dir / f"{name}.png"
+    txt = LOG_ROOT / args.dir / f"{name}.txt"
+    title = args.title or "Hadoop 集群运维 — 宿主机（容器化定义与工程校验）"
+    stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    render_terminal(text, png, title, stamp, font_size=18)
+    txt.parent.mkdir(parents=True, exist_ok=True)
+    txt.write_text(text, encoding="utf-8")
+    entry = {
+        "fig": args.fig or "", "dir": args.dir, "file": str(png.relative_to(ROOT)),
+        "log": str(txt.relative_to(ROOT)), "node": "host", "caption": args.caption or "",
+        "command": args.cmd, "exit_code": rc, "captured_at": stamp,
+    }
+    update_index(entry)
+    print(f"saved {png.relative_to(ROOT)} (exit={rc}, lines={len(lines)})")
+    if rc != 0 and not args.allow_fail:
+        print(f"WARN: command exited {rc}; output:\n{output[:800]}", file=sys.stderr)
+
+
 def cmd_web(args):
     name = args.name
     if not name.startswith("step"):
@@ -299,6 +333,16 @@ def main():
     sp.add_argument("--title", default="")
     sp.add_argument("--allow-fail", action="store_true")
     sp.set_defaults(func=cmd_shot)
+
+    hp = sub.add_parser("host")
+    hp.add_argument("--fig", default="")
+    hp.add_argument("--dir", required=True)
+    hp.add_argument("--name", required=True)
+    hp.add_argument("--cmd", required=True)
+    hp.add_argument("--caption", default="")
+    hp.add_argument("--title", default="")
+    hp.add_argument("--allow-fail", action="store_true")
+    hp.set_defaults(func=cmd_host)
 
     wp = sub.add_parser("web")
     wp.add_argument("--fig", default="")

@@ -1,0 +1,13 @@
+[root@master ~]# echo "state=$(hdfs haadmin -getServiceState nn1)"; ls -lh /data/hadoop/name/current/ | tail -10
+state=standby
+-rw-r--r-- 1 root root 5.5K Dec 20 11:33 edits_0000000000000000010-0000000000000000063
+-rw-r--r-- 1 root root 7.0K Dec 20 11:35 edits_0000000000000000064-0000000000000000110
+-rw-r--r-- 1 root root 1.0M Dec 20 11:35 edits_0000000000000000111-0000000000000000111
+-rw-r--r-- 1 root root 1.0M Dec 20 11:50 edits_0000000000000000114-0000000000000000114
+-rw-r--r-- 1 root root 1.0M Dec 20 11:53 edits_inprogress_0000000000000000126
+-rw-r--r-- 1 root root 2.1K Dec 20 11:54 fsimage_0000000000000000125
+-rw-r--r-- 1 root root   62 Dec 20 11:54 fsimage_0000000000000000125.md5
+-rw-r--r-- 1 root root 2.1K Dec 20 11:55 fsimage_0000000000000000135
+-rw-r--r-- 1 root root   62 Dec 20 11:55 fsimage_0000000000000000135.md5
+-rw-r--r-- 1 root root    4 Dec 20 11:35 seen_txid
+[root@master ~]# 

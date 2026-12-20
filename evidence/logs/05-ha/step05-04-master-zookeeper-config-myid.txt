@@ -1,0 +1,19 @@
+[root@master ~]# cat /opt/zookeeper/conf/zoo.cfg; echo '--- myid ---'; for h in master worker1 worker2; do echo -n "$h: "; ssh -o BatchMode=yes $h 'cat /data/zookeeper/myid'; done
+# ZooKeeper 3 节点配置模板
+tickTime=2000
+initLimit=10
+syncLimit=5
+dataDir=/data/zookeeper
+clientPort=2181
+maxClientCnxns=60
+# 关闭内置 AdminServer，避免在容器内额外占用 8080 端口
+admin.enableServer=false
+# 允许 ruok/stat/conf 四字命令用于健康检查
+4lw.commands.whitelist=stat,ruok,conf,mntr
+server.1=master:2888:3888
+server.2=worker1:2888:3888
+server.3=worker2:2888:3888--- myid ---
+master: 1
+worker1: 2
+worker2: 3
+[root@master ~]# 

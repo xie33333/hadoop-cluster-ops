@@ -1,0 +1,31 @@
+实验执行环境对 Docker 容器运行时的限制记录（如实记录，未伪造 Docker 运行结果）
+=====================================================================
+环境：无特权 Linux 沙箱（Ubuntu 22.04 用户态，cgroupfs 只读，无 CAP_SYS_ADMIN/NET_ADMIN 初始能力）
+
+1) 宿主网络命名空间直接运行容器（隔离实验）
+$ dockerd --iptables=false --ip-forward=false --bridge=none --storage-driver=vfs ...
+$ docker run --rm --network=none ubuntu:22.04 sh -c 'echo container_ok'
+docker: Error response from daemon: failed to create task for container: failed to create shim task:
+OCI runtime create failed: runc create failed: unable to start container process: unable to apply
+cgroup configuration: mkdir /sys/fs/cgroup/docker: read-only file system: unknown.
+
+2) 用户命名空间内 rootless Docker（/tmp/dr3/docker.sock）
+$ unshare -Urn --mount --propagation private --fork sh -c 'dockerd --data-root /home/user/dd3 ...'
+$ docker run --rm --network=none ubuntu-flat:22.04 sh -c 'echo nested_container_ok'
+docker: Error response from daemon: failed to create task for container: failed to create shim task:
+OCI runtime create failed: runc create failed: unable to start container process: unable to apply
+cgroup configuration: mkdir /sys/fs/cgroup/docker: read-only file system: unknown.
+
+3) docker build --network=host
+Step 6/14 : RUN sed -i ... && apt-get update && apt-get install ...
+ ---> Running in 932eeed1e5ec
+failed to create default sandbox: failed to create a netlink handle: failed to set into network
+namespace 20 while creating netlink socket: operation not permitted
+
+结论：
+- 上述环境禁止 runc 写入 cgroupfs，也不允许容器加入宿主网络命名空间，Docker 容器无法实际启动；
+  Containerfile/Compose 因此仅完成语法/上下文校验与镜像构建前 5 层，未在沙箱内完成 docker run 验证。
+- 为保证集群实验真实可运行，本次证据采集使用仓库的 NODE_RUNTIME=ns 后端：
+  netns + veth + bridge（172.30.0.10/11/12）+ uts/ipc + chroot + 每节点虚拟 /proc。
+  所有截图与日志均来自该后端上真实运行的三节点 Hadoop 3.3.6 / ZooKeeper 3.7.2 集群。
+- 标准 Linux + Docker 主机可使用 README 第 3 节的 docker 后端与同一套脚本，无需 ns 兼容层。

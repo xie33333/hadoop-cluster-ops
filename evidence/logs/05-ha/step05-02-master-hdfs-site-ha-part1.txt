@@ -1,0 +1,62 @@
+[root@master ~]# grep -vE '^\s*$' /opt/hadoop/etc/hadoop/hdfs-site.xml | sed -n '1,60p'
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  hdfs-site.xml（HA 阶段：2 NameNode + 3 JournalNode + 3 ZooKeeper + ZKFC）
+  目的：基于 QJM 共享编辑日志与 ZKFC 自动选主，实现 Active NameNode 宕机后自动切换。
+-->
+<configuration>
+  <property>
+    <name>dfs.replication</name>
+    <value>3</value>
+  </property>
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>file:///data/hadoop/name</value>
+  </property>
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>file:///data/hadoop/data</value>
+  </property>
+  <!-- ===== HDFS HA 核心配置 ===== -->
+  <property>
+    <name>dfs.nameservices</name>
+    <value>mycluster</value>
+    <description>逻辑名称服务 ID，供客户端和 JournalNode 路径使用。</description>
+  </property>
+  <property>
+    <name>dfs.ha.namenodes.mycluster</name>
+    <value>nn1,nn2</value>
+    <description>两个 NameNode 的逻辑 ID：nn1 在 master，nn2 在 worker1。</description>
+  </property>
+  <property>
+    <name>dfs.namenode.rpc-address.mycluster.nn1</name>
+    <value>master:8020</value>
+  </property>
+  <property>
+    <name>dfs.namenode.rpc-address.mycluster.nn2</name>
+    <value>worker1:8020</value>
+  </property>
+  <property>
+    <name>dfs.namenode.http-address.mycluster.nn1</name>
+    <value>master:9870</value>
+  </property>
+  <property>
+    <name>dfs.namenode.http-address.mycluster.nn2</name>
+    <value>worker1:9870</value>
+  </property>
+  <property>
+    <name>dfs.namenode.shared.edits.dir</name>
+    <value>qjournal://master:8485;worker1:8485;worker2:8485/mycluster</value>
+    <description>QJM 共享编辑日志地址，3 个 JournalNode 允许 1 个故障，必须至少 2 个存活才能写入。</description>
+  </property>
+  <property>
+    <name>dfs.journalnode.edits.dir</name>
+    <value>/data/hadoop/journal</value>
+    <description>JournalNode 本地 edits 存储目录。</description>
+  </property>
+  <property>
+    <name>dfs.client.failover.proxy.provider.mycluster</name>
+    <value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value>
+    <description>客户端自动重试 Active NameNode 的代理提供者。</description>
+[root@master ~]# 

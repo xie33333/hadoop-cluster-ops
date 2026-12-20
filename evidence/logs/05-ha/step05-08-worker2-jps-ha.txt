@@ -1,0 +1,6 @@
+[root@worker2 ~]# jps -l | grep -v Jps | sort -k2
+4702 org.apache.hadoop.hdfs.qjournal.server.JournalNode
+3353 org.apache.hadoop.hdfs.server.datanode.DataNode
+16564 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+64077 org.apache.zookeeper.server.quorum.QuorumPeerMain
+[root@worker2 ~]# 

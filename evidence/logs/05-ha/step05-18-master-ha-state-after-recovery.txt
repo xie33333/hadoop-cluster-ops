@@ -1,0 +1,7 @@
+[root@master ~]# hdfs haadmin -getAllServiceState; echo '--- single check ---'; echo "nn1(master)=$(hdfs haadmin -getServiceState nn1)"; echo "nn2(worker1)=$(hdfs haadmin -getServiceState nn2)"
+master:8020                                        standby   
+worker1:8020                                       active    
+--- single check ---
+nn1(master)=standby
+nn2(worker1)=active
+[root@master ~]# 

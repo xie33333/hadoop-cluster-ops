@@ -1,0 +1,60 @@
+[root@master ~]# grep -vE '^\s*$' /opt/hadoop/etc/hadoop/hdfs-site.xml | sed -n '61,130p'
+  </property>
+  <property>
+    <name>dfs.ha.fencing.methods</name>
+    <value>sshfence</value>
+    <description>脑裂时通过 SSH 登录旧 Active 节点并结束其 NameNode 进程。</description>
+  </property>
+  <property>
+    <name>dfs.ha.fencing.ssh.private-key-files</name>
+    <value>/root/.ssh/id_rsa</value>
+  </property>
+  <property>
+    <name>dfs.ha.fencing.ssh.connect-timeout</name>
+    <value>10000</value>
+  </property>
+  <property>
+    <name>dfs.ha.automatic-failover.enabled</name>
+    <value>true</value>
+    <description>由 ZKFC 自动选主；若为 false，需要手工 failover。</description>
+  </property>
+  <!-- ===== 检查点（HA 阶段由 Standby NameNode 负责） ===== -->
+  <property>
+    <name>dfs.namenode.checkpoint.period</name>
+    <value>60</value>
+  </property>
+  <property>
+    <name>dfs.namenode.checkpoint.check.period</name>
+    <value>10</value>
+  </property>
+  <property>
+    <name>dfs.namenode.checkpoint.txns</name>
+    <value>1000</value>
+  </property>
+  <property>
+    <name>dfs.ha.tail-edits.period</name>
+    <value>10</value>
+  </property>
+  <property>
+    <name>dfs.namenode.safemode.threshold-pct</name>
+    <value>0.999f</value>
+  </property>
+  <property>
+    <name>dfs.namenode.handler.count</name>
+    <value>10</value>
+  </property>
+  <property>
+    <name>dfs.datanode.handler.count</name>
+    <value>5</value>
+  </property>
+  <!-- 实验参数：缩短 DataNode 判死时间（默认约 10.5 分钟） -->
+  <property>
+    <name>dfs.namenode.heartbeat.recheck-interval</name>
+    <value>2000</value>
+  </property>
+  <property>
+    <name>dfs.heartbeat.interval</name>
+    <value>1</value>
+  </property>
+</configuration>
+[root@master ~]# 

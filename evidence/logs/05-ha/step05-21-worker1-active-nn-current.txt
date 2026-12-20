@@ -1,0 +1,15 @@
+[root@worker1 ~]# echo "active=$(hdfs haadmin -getServiceState nn2)"; ls -lh /data/hadoop/name/current/ | tail -12
+active=active
+total 1.1M
+-rw-r--r-- 1 root root  193 Dec 20 11:55 VERSION
+-rw-r--r-- 1 root root   42 Dec 20 11:50 edits_0000000000000000112-0000000000000000113
+-rw-r--r-- 1 root root  969 Dec 20 11:53 edits_0000000000000000115-0000000000000000125
+-rw-r--r-- 1 root root  686 Dec 20 11:55 edits_0000000000000000127-0000000000000000135
+-rw-r--r-- 1 root root   42 Dec 20 11:55 edits_0000000000000000136-0000000000000000137
+-rw-r--r-- 1 root root 1.0M Dec 20 11:55 edits_inprogress_0000000000000000138
+-rw-r--r-- 1 root root 2.1K Dec 20 11:54 fsimage_0000000000000000125
+-rw-r--r-- 1 root root   62 Dec 20 11:54 fsimage_0000000000000000125.md5
+-rw-r--r-- 1 root root 2.1K Dec 20 11:55 fsimage_0000000000000000137
+-rw-r--r-- 1 root root   62 Dec 20 11:55 fsimage_0000000000000000137.md5
+-rw-r--r-- 1 root root    4 Dec 20 11:55 seen_txid
+[root@worker1 ~]# 
