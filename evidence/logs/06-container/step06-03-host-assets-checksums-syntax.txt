@@ -1,0 +1,8 @@
+[root@vefaas-wg260eey-uox6xkqhob-dcjit800di1lcluukm6g-sandbox hadoop-cluster-ops]# sha512sum -c docker/CHECKSUMS.sha512; echo '--- shell syntax ---'; bash -n scripts/*.sh scripts/lib/*.sh scripts/tools/*.sh && echo 'all shell scripts: syntax OK'; echo '--- python syntax ---'; python3 -m py_compile scripts/tools/*.py && echo 'all python scripts: syntax OK'
+build/hadoop-3.3.6.tar.gz: OK
+build/apache-zookeeper-3.7.2-bin.tar.gz: OK
+--- shell syntax ---
+all shell scripts: syntax OK
+--- python syntax ---
+all python scripts: syntax OK
+[root@vefaas-wg260eey-uox6xkqhob-dcjit800di1lcluukm6g-sandbox hadoop-cluster-ops]# 
