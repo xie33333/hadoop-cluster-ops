@@ -1,0 +1,12 @@
+[root@worker1 ~]# hostname; echo -n 'IP: '; hostname -I; echo '--- /etc/hosts ---'; cat /etc/hosts
+worker1
+IP: 172.30.0.11 
+--- /etc/hosts ---
+127.0.0.1 localhost
+::1 localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+172.30.0.10 master
+172.30.0.11 worker1
+172.30.0.12 worker2
+[root@worker1 ~]# 

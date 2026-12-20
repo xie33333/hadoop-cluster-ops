@@ -1,0 +1,57 @@
+# ============================================================
+# Hadoop 3.3.6 + ZooKeeper 3.7.2 实验节点镜像
+# 构建：bash docker/build.sh
+# 说明：Hadoop 与 ZooKeeper 压缩包预先下载到仓库根目录，容器内不联网；
+#       校验值见 docker/CHECKSUMS.sha512，便于复现与审计。
+# ============================================================
+FROM ubuntu:22.04
+
+ARG HADOOP_VERSION=3.3.6
+ARG ZK_VERSION=3.7.2
+ARG APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Asia/Shanghai \
+    LANG=C.UTF-8 \
+    JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 \
+    HADOOP_HOME=/opt/hadoop \
+    ZK_HOME=/opt/zookeeper \
+    HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop \
+    HADOOP_MAPRED_HOME=/opt/hadoop \
+    PATH=/opt/hadoop/bin:/opt/hadoop/sbin:/opt/zookeeper/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 国内网络环境使用清华 Ubuntu 镜像，加速 apt；海外环境可 --build-arg APT_MIRROR=http://archive.ubuntu.com/ubuntu
+RUN sed -i "s|http://archive.ubuntu.com/ubuntu|${APT_MIRROR}|g; s|http://security.ubuntu.com/ubuntu|${APT_MIRROR}|g" /etc/apt/sources.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        openjdk-11-jdk-headless \
+        openssh-server openssh-client \
+        chrony \
+        netcat-openbsd \
+        curl ca-certificates \
+        procps psmisc iproute2 iputils-ping dnsutils \
+        vim-tiny less tar gzip rsync \
+        python3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone
+
+# Hadoop 与 ZooKeeper 由宿主机预下载，避免镜像构建阶段依赖外网大文件下载
+COPY build/hadoop-${HADOOP_VERSION}.tar.gz /tmp/hadoop.tar.gz
+COPY build/apache-zookeeper-${ZK_VERSION}-bin.tar.gz /tmp/zookeeper.tar.gz
+RUN tar -xzf /tmp/hadoop.tar.gz -C /opt \
+    && ln -s /opt/hadoop-${HADOOP_VERSION} /opt/hadoop \
+    && tar -xzf /tmp/zookeeper.tar.gz -C /opt \
+    && ln -s /opt/apache-zookeeper-${ZK_VERSION}-bin /opt/zookeeper \
+    && rm -f /tmp/hadoop.tar.gz /tmp/zookeeper.tar.gz
+
+# SSH 与运行目录
+COPY config/ssh/sshd_config /etc/ssh/sshd_config
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod 755 /usr/local/bin/entrypoint.sh \
+    && mkdir -p /run/sshd /root/.ssh /data/hadoop /data/zookeeper /var/log/chrony \
+    && chmod 700 /root/.ssh \
+    && ssh-keygen -A
+
+EXPOSE 22 8020 9870 8088 19888 2181 8485
+CMD ["/usr/local/bin/entrypoint.sh"]

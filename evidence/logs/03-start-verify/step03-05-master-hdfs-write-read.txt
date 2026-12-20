@@ -1,0 +1,13 @@
+[root@master ~]# hdfs dfs -mkdir -p /exam/wordcount/input; hdfs dfs -put -f /tmp/sample.txt /exam/wordcount/input/sample.txt; hdfs dfs -ls -h /exam/wordcount/input; echo '--- cat sample.txt ---'; hdfs dfs -cat /exam/wordcount/input/sample.txt
+Found 1 items
+-rw-r--r--   3 root supergroup        293 2026-12-20 11:06 /exam/wordcount/input/sample.txt
+--- cat sample.txt ---
+hadoop hdfs hadoop yarn mapreduce
+hadoop namenode datanode hadoop
+hdfs yarn mapreduce wordcount hadoop
+namenode datanode journalnode zookeeper
+hadoop ha zookeeper journalnode zkfc
+hdfs ha namenode failover hadoop
+集群 运维 集群 hadoop hdfs 运维
+namenode standby active zookeeper hadoop
+[root@master ~]# 

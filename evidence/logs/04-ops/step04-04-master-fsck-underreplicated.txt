@@ -1,0 +1,19 @@
+[root@master ~]# hdfs fsck /exam/wordcount/input/sample.txt -files -blocks -locations -replicaDetails 2>&1 | grep -E 'sample.txt|Block|replica|Under-replicated|Average block|HEALTHY'
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&replicadetails=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/input/sample.txt at Sun Dec 20 11:08:35 SGT 2026
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  Under replicated BP-420897926-172.30.0.10-1797735025041:blk_1073741846_1022. Target Replicas is 3 but found 2 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+Status: HEALTHY
+Replicated Blocks:
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	1 (100.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	2.0
+ Missing replicas:		1 (33.333332 %)
+ Blocks queued for replication:	0
+Erasure Coded Block Groups:
+ Average block group size:	0.0
+ Blocks queued for replication:	0
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[root@master ~]# 

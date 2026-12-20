@@ -1,0 +1,7 @@
+[root@master ~]# yarn application -list -appStates FINISHED 2>/dev/null
+Total number of applications (application-types: [], states: [FINISHED] and tags: []):3
+                Application-Id	    Application-Name	    Application-Type	      User	     Queue	             State	       Final-State	       Progress	                       Tracking-URL
+application_1797735240151_0003	          word count	           MAPREDUCE	      root	   default	          FINISHED	         SUCCEEDED	           100%	http://master:19888/jobhistory/job/job_1797735240151_0003
+application_1797735240151_0002	          word count	           MAPREDUCE	      root	   default	          FINISHED	         SUCCEEDED	           100%	http://master:19888/jobhistory/job/job_1797735240151_0002
+application_1797735240151_0001	          word count	           MAPREDUCE	      root	   default	          FINISHED	         SUCCEEDED	           100%	http://master:19888/jobhistory/job/job_1797735240151_0001
+[root@master ~]# 

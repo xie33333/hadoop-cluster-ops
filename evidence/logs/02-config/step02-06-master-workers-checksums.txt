@@ -1,0 +1,45 @@
+[root@master ~]# cat /opt/hadoop/etc/hadoop/workers; echo '--- md5 across nodes ---'; for h in master worker1 worker2; do echo "[$h]"; ssh -o BatchMode=yes $h 'md5sum /opt/hadoop/etc/hadoop/*.xml /opt/hadoop/etc/hadoop/workers /opt/hadoop/etc/hadoop/hadoop-env.sh'; done
+master
+worker1
+worker2
+--- md5 across nodes ---
+[master]
+6d5cd1996ae58aa583599d533cc0d503  /opt/hadoop/etc/hadoop/capacity-scheduler.xml
+e94b9a0c26b7b82ec58c40da176eaff4  /opt/hadoop/etc/hadoop/core-site.xml
+b66c5c0ecb27a0ebaef2c30e9265edf0  /opt/hadoop/etc/hadoop/hadoop-policy.xml
+a695cc66a399fb10f2b920a4810561ee  /opt/hadoop/etc/hadoop/hdfs-rbf-site.xml
+018996bf5b9ff70be7220cae2a79e5e6  /opt/hadoop/etc/hadoop/hdfs-site.xml
+346dadbfae793d25eab472a9686498dd  /opt/hadoop/etc/hadoop/httpfs-site.xml
+bc33d8e769f6e5b56a4e60c76f1bbed2  /opt/hadoop/etc/hadoop/kms-acls.xml
+487dbd30ab10409f064ef43ae468ac5b  /opt/hadoop/etc/hadoop/kms-site.xml
+193b1969f060c87fcf8f8fd6e7163c3c  /opt/hadoop/etc/hadoop/mapred-site.xml
+3e5ea3fec24acb7cf724c0388ad91fcb  /opt/hadoop/etc/hadoop/yarn-site.xml
+8425b16f096c61d6dd5865cb1803b627  /opt/hadoop/etc/hadoop/workers
+28f8b039d7181bb39432ef30f0e989a5  /opt/hadoop/etc/hadoop/hadoop-env.sh
+[worker1]
+6d5cd1996ae58aa583599d533cc0d503  /opt/hadoop/etc/hadoop/capacity-scheduler.xml
+e94b9a0c26b7b82ec58c40da176eaff4  /opt/hadoop/etc/hadoop/core-site.xml
+b66c5c0ecb27a0ebaef2c30e9265edf0  /opt/hadoop/etc/hadoop/hadoop-policy.xml
+a695cc66a399fb10f2b920a4810561ee  /opt/hadoop/etc/hadoop/hdfs-rbf-site.xml
+018996bf5b9ff70be7220cae2a79e5e6  /opt/hadoop/etc/hadoop/hdfs-site.xml
+346dadbfae793d25eab472a9686498dd  /opt/hadoop/etc/hadoop/httpfs-site.xml
+bc33d8e769f6e5b56a4e60c76f1bbed2  /opt/hadoop/etc/hadoop/kms-acls.xml
+487dbd30ab10409f064ef43ae468ac5b  /opt/hadoop/etc/hadoop/kms-site.xml
+193b1969f060c87fcf8f8fd6e7163c3c  /opt/hadoop/etc/hadoop/mapred-site.xml
+3e5ea3fec24acb7cf724c0388ad91fcb  /opt/hadoop/etc/hadoop/yarn-site.xml
+8425b16f096c61d6dd5865cb1803b627  /opt/hadoop/etc/hadoop/workers
+28f8b039d7181bb39432ef30f0e989a5  /opt/hadoop/etc/hadoop/hadoop-env.sh
+[worker2]
+6d5cd1996ae58aa583599d533cc0d503  /opt/hadoop/etc/hadoop/capacity-scheduler.xml
+e94b9a0c26b7b82ec58c40da176eaff4  /opt/hadoop/etc/hadoop/core-site.xml
+b66c5c0ecb27a0ebaef2c30e9265edf0  /opt/hadoop/etc/hadoop/hadoop-policy.xml
+a695cc66a399fb10f2b920a4810561ee  /opt/hadoop/etc/hadoop/hdfs-rbf-site.xml
+018996bf5b9ff70be7220cae2a79e5e6  /opt/hadoop/etc/hadoop/hdfs-site.xml
+346dadbfae793d25eab472a9686498dd  /opt/hadoop/etc/hadoop/httpfs-site.xml
+bc33d8e769f6e5b56a4e60c76f1bbed2  /opt/hadoop/etc/hadoop/kms-acls.xml
+487dbd30ab10409f064ef43ae468ac5b  /opt/hadoop/etc/hadoop/kms-site.xml
+193b1969f060c87fcf8f8fd6e7163c3c  /opt/hadoop/etc/hadoop/mapred-site.xml
+3e5ea3fec24acb7cf724c0388ad91fcb  /opt/hadoop/etc/hadoop/yarn-site.xml
+8425b16f096c61d6dd5865cb1803b627  /opt/hadoop/etc/hadoop/workers
+28f8b039d7181bb39432ef30f0e989a5  /opt/hadoop/etc/hadoop/hadoop-env.sh
+[root@master ~]# 

@@ -1,0 +1,5 @@
+[root@worker2 ~]# hdfs --daemon start datanode; sleep 3; jps -l | grep -v Jps
+30387 org.apache.hadoop.hdfs.server.datanode.DataNode
+56548 org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode
+50085 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+[root@worker2 ~]# 

@@ -1,0 +1,12 @@
+[root@master ~]# hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|Dead datanodes|Hostname:'; echo '--- YARN ---'; yarn node -list -all 2>/dev/null
+Live datanodes (3):
+Hostname: master
+Hostname: worker1
+Hostname: worker2
+--- YARN ---
+Total Nodes:3
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+    master:44745	        RUNNING	      master:8042	                           0
+   worker2:42037	        RUNNING	     worker2:8042	                           0
+   worker1:45749	        RUNNING	     worker1:8042	                           0
+[root@master ~]# 

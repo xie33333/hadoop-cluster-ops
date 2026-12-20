@@ -1,0 +1,7 @@
+[root@master ~]# date '+%F %T %Z'; chronyc tracking | grep -E 'Reference ID|Stratum|System time|Leap status'
+2026-12-20 11:05:54 +08
+Reference ID    : 7F7F0101 ()
+Stratum         : 10
+System time     : 0.000000000 seconds fast of NTP time
+Leap status     : Normal
+[root@master ~]# 

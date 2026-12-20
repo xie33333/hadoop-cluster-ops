@@ -1,0 +1,42 @@
+[root@master ~]# hdfs dfs -stat '%n replication=%r blocksize=%b' /exam/wordcount/input/sample.txt; echo '--- fsck ---'; hdfs fsck /exam/wordcount/input/sample.txt -files -blocks -locations -replicaDetails 2>&1 | grep -vE '^$'
+sample.txt replication=3 blocksize=293
+--- fsck ---
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&replicadetails=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/input/sample.txt at Sun Dec 20 11:08:05 SGT 2026
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-420897926-172.30.0.10-1797735025041:blk_1073741846_1022 len=293 Live_repl=3  [DatanodeInfoWithStorage[172.30.0.11:9866,DS-d99fa197-2da8-4644-b1a2-a9ef5d478872,DISK](LIVE), DatanodeInfoWithStorage[172.30.0.12:9866,DS-0bde570f-7047-492f-a1dc-787dfdeb739b,DISK](LIVE), DatanodeInfoWithStorage[172.30.0.10:9866,DS-ee98b46e-de3f-4064-a04c-bd4c51e89d5f,DISK](LIVE)]
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+Replicated Blocks:
+ Total size:	293 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 293 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 11:08:05 SGT 2026 in 3 milliseconds
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[root@master ~]# 

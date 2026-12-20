@@ -1,0 +1,6 @@
+[root@worker2 ~]# DN=$(jps -l | awk '$2=="org.apache.hadoop.hdfs.server.datanode.DataNode"{print $1}'); echo "stopping DataNode PID=$DN ($(date +%T))"; kill $DN; sleep 3; echo '--- jps after stop ---'; jps -l | grep -v Jps
+stopping DataNode PID=6842 (11:08:06)
+--- jps after stop ---
+56548 org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode
+50085 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+[root@worker2 ~]# 

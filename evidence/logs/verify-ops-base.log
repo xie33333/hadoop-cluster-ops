@@ -1,0 +1,226 @@
+===== 运维验证时间：2026-12-20 11:00:15 +08  阶段：base =====
+----- hdfs dfs -stat %r input/sample.txt -----
+sample.txt replication=3 blocksize=293
+----- hdfs fsck input/sample.txt -files -blocks -locations -replicaDetails -----
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&replicadetails=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/input/sample.txt at Sun Dec 20 11:00:24 SGT 2026
+
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-420897926-172.30.0.10-1797735025041:blk_1073741825_1001 len=293 Live_repl=3  [DatanodeInfoWithStorage[172.30.0.11:9866,DS-d99fa197-2da8-4644-b1a2-a9ef5d478872,DISK](LIVE), DatanodeInfoWithStorage[172.30.0.12:9866,DS-0bde570f-7047-492f-a1dc-787dfdeb739b,DISK](LIVE), DatanodeInfoWithStorage[172.30.0.10:9866,DS-ee98b46e-de3f-4064-a04c-bd4c51e89d5f,DISK](LIVE)]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	293 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 293 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 11:00:24 SGT 2026 in 2 milliseconds
+
+
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[PASS] 副本因子为 3
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+[PASS] 基线 fsck 健康
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+[PASS] 基线平均副本数 3.0
+----- 宕机后 jps -l @ worker2 -----
+63298 jdk.jcmd/sun.tools.jps.Jps
+56548 org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode
+50085 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+----- 宕机后 dfsadmin -report 摘要 -----
+Live datanodes (2):
+Dead datanodes (1):
+----- 宕机后 fsck -----
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&replicadetails=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/input/sample.txt at Sun Dec 20 11:01:07 SGT 2026
+
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  Under replicated BP-420897926-172.30.0.10-1797735025041:blk_1073741825_1001. Target Replicas is 3 but found 2 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-420897926-172.30.0.10-1797735025041:blk_1073741825_1001 len=293 Live_repl=2  [DatanodeInfoWithStorage[172.30.0.11:9866,DS-d99fa197-2da8-4644-b1a2-a9ef5d478872,DISK](LIVE), DatanodeInfoWithStorage[172.30.0.10:9866,DS-ee98b46e-de3f-4064-a04c-bd4c51e89d5f,DISK](LIVE)]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	293 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 293 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	1 (100.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		1 (33.333332 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 11:01:07 SGT 2026 in 3 milliseconds
+
+
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[PASS] 宕机后 Live datanodes = 2
+[PASS] 宕机后 Dead datanodes = 1
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+[PASS] 宕机后 fsck 报告 Under-replicated blocks
+----- 恢复后 jps -l @ worker2 -----
+13362 jdk.jcmd/sun.tools.jps.Jps
+56548 org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode
+50085 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+6842 org.apache.hadoop.hdfs.server.datanode.DataNode
+----- 恢复后 dfsadmin -report 摘要 -----
+Live datanodes (3):
+----- 恢复后 fsck -----
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/input/sample.txt at Sun Dec 20 11:01:51 SGT 2026
+
+/exam/wordcount/input/sample.txt 293 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-420897926-172.30.0.10-1797735025041:blk_1073741825_1001 len=293 Live_repl=3  [DatanodeInfoWithStorage[172.30.0.11:9866,DS-d99fa197-2da8-4644-b1a2-a9ef5d478872,DISK], DatanodeInfoWithStorage[172.30.0.10:9866,DS-ee98b46e-de3f-4064-a04c-bd4c51e89d5f,DISK], DatanodeInfoWithStorage[172.30.0.12:9866,DS-0bde570f-7047-492f-a1dc-787dfdeb739b,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	293 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 293 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 11:01:51 SGT 2026 in 5 milliseconds
+
+
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[PASS] 恢复后 Live datanodes = 3
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+[PASS] 恢复后 fsck 健康
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Finput%2Fsample.txt
+[PASS] 恢复后平均副本数 3.0
+----- rollEdits -----
+Successfully rolled edit logs.
+New segment starts at txid 125
+----- saveNamespace（先进入安全模式） -----
+Safe mode is ON
+Save namespace successful
+Safe mode is OFF
+----- active NameNode 元数据目录 -----
+active_nn=master
+total 3.1M
+-rw-r--r-- 1 root root  215 Dec 20 11:02 VERSION
+-rw-r--r-- 1 root root 1.0M Dec 20 10:50 edits_0000000000000000001-0000000000000000001
+-rw-r--r-- 1 root root 1.0M Dec 20 10:51 edits_0000000000000000002-0000000000000000002
+-rw-r--r-- 1 root root  672 Dec 20 10:54 edits_0000000000000000003-0000000000000000011
+-rw-r--r-- 1 root root 4.1K Dec 20 10:55 edits_0000000000000000012-0000000000000000052
+-rw-r--r-- 1 root root 7.3K Dec 20 10:56 edits_0000000000000000053-0000000000000000105
+-rw-r--r-- 1 root root 1.3K Dec 20 10:57 edits_0000000000000000106-0000000000000000114
+-rw-r--r-- 1 root root   42 Dec 20 10:58 edits_0000000000000000115-0000000000000000116
+-rw-r--r-- 1 root root   42 Dec 20 10:59 edits_0000000000000000117-0000000000000000118
+-rw-r--r-- 1 root root   42 Dec 20 11:00 edits_0000000000000000119-0000000000000000120
+-rw-r--r-- 1 root root   42 Dec 20 11:01 edits_0000000000000000121-0000000000000000122
+-rw-r--r-- 1 root root   42 Dec 20 11:02 edits_0000000000000000123-0000000000000000124
+-rw-r--r-- 1 root root   42 Dec 20 11:02 edits_0000000000000000125-0000000000000000126
+-rw-r--r-- 1 root root 1.0M Dec 20 11:02 edits_inprogress_0000000000000000127
+-rw-r--r-- 1 root root 2.0K Dec 20 11:01 fsimage_0000000000000000122
+-rw-r--r-- 1 root root   62 Dec 20 11:01 fsimage_0000000000000000122.md5
+-rw-r--r-- 1 root root 2.0K Dec 20 11:02 fsimage_0000000000000000126
+-rw-r--r-- 1 root root   62 Dec 20 11:02 fsimage_0000000000000000126.md5
+-rw-r--r-- 1 root root    4 Dec 20 11:02 seen_txid
+[PASS] active NameNode 生成 fsimage 文件
+[PASS] active NameNode 存在 edits 文件
+----- SecondaryNameNode 检查点目录 -----
+total 60K
+-rw-r--r-- 1 root root  215 Dec 20 11:01 VERSION
+-rw-r--r-- 1 root root  672 Dec 20 10:54 edits_0000000000000000003-0000000000000000011
+-rw-r--r-- 1 root root 4.1K Dec 20 10:55 edits_0000000000000000012-0000000000000000052
+-rw-r--r-- 1 root root 7.3K Dec 20 10:56 edits_0000000000000000053-0000000000000000105
+-rw-r--r-- 1 root root 1.3K Dec 20 10:57 edits_0000000000000000106-0000000000000000114
+-rw-r--r-- 1 root root   42 Dec 20 10:58 edits_0000000000000000115-0000000000000000116
+-rw-r--r-- 1 root root   42 Dec 20 10:59 edits_0000000000000000117-0000000000000000118
+-rw-r--r-- 1 root root   42 Dec 20 11:00 edits_0000000000000000119-0000000000000000120
+-rw-r--r-- 1 root root   42 Dec 20 11:01 edits_0000000000000000121-0000000000000000122
+-rw-r--r-- 1 root root 2.0K Dec 20 11:00 fsimage_0000000000000000120
+-rw-r--r-- 1 root root   62 Dec 20 11:00 fsimage_0000000000000000120.md5
+-rw-r--r-- 1 root root 2.0K Dec 20 11:01 fsimage_0000000000000000122
+-rw-r--r-- 1 root root   62 Dec 20 11:01 fsimage_0000000000000000122.md5
+----- SecondaryNameNode 日志中的 Checkpoint 记录 -----
+2026-12-20 10:58:50,903 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 10:58:51,068 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2028
+2026-12-20 10:59:51,175 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 10:59:51,346 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2028
+2026-12-20 11:00:51,433 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 11:00:51,550 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2028
+2026-12-20 11:01:51,657 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 11:01:51,792 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2028
+[PASS] SecondaryNameNode 生成 fsimage 检查点
+===== 结果：PASS=12 FAIL=0 =====

@@ -1,0 +1,206 @@
+===== 验证时间：2026-12-20 10:58:50 +08  阶段：base =====
+----- jps -l @ master -----
+42272 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+44727 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+23756 org.apache.hadoop.hdfs.server.namenode.NameNode
+18365 jdk.jcmd/sun.tools.jps.Jps
+36046 org.apache.hadoop.hdfs.server.datanode.DataNode
+53502 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+----- jps -l @ worker1 -----
+47266 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+37784 org.apache.hadoop.hdfs.server.datanode.DataNode
+18553 jdk.jcmd/sun.tools.jps.Jps
+----- jps -l @ worker2 -----
+39795 org.apache.hadoop.hdfs.server.datanode.DataNode
+56548 org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode
+18805 jdk.jcmd/sun.tools.jps.Jps
+50085 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+[PASS] master 运行 NameNode
+[PASS] master 运行 ResourceManager
+[PASS] master 运行 JobHistoryServer
+[PASS] master 运行 DataNode
+[PASS] master 运行 NodeManager
+[PASS] worker1 运行 DataNode
+[PASS] worker1 运行 NodeManager
+[PASS] worker2 运行 DataNode
+[PASS] worker2 运行 NodeManager
+[PASS] worker2 运行 SecondaryNameNode
+----- hdfs dfsadmin -report -----
+Configured Capacity: 32985348833280 (30 TB)
+Present Capacity: 32969366872757 (29.99 TB)
+DFS Remaining: 32969365901312 (29.99 TB)
+DFS Used: 971445 (948.68 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.30.0.10:9866 (master)
+Hostname: master
+Decommission Status : Normal
+Configured Capacity: 10995116277760 (10 TB)
+DFS Used: 323815 (316.23 KB)
+Non DFS Used: 5327318809 (4.96 GB)
+DFS Remaining: 10989788635136 (10.00 TB)
+DFS Used%: 0.00%
+DFS Remaining%: 99.95%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Dec 20 10:59:01 SGT 2026
+Last Block Report: Sun Dec 20 10:53:12 SGT 2026
+Num of Blocks: 4
+
+
+Name: 172.30.0.11:9866 (worker1)
+Hostname: worker1
+Decommission Status : Normal
+Configured Capacity: 10995116277760 (10 TB)
+DFS Used: 323815 (316.23 KB)
+Non DFS Used: 5327322905 (4.96 GB)
+DFS Remaining: 10989788635136 (10.00 TB)
+DFS Used%: 0.00%
+DFS Remaining%: 99.95%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Dec 20 10:59:01 SGT 2026
+Last Block Report: Sun Dec 20 10:53:22 SGT 2026
+Num of Blocks: 4
+
+
+Name: 172.30.0.12:9866 (worker2)
+Hostname: worker2
+Decommission Status : Normal
+Configured Capacity: 10995116277760 (10 TB)
+DFS Used: 323815 (316.23 KB)
+Non DFS Used: 5327322905 (4.96 GB)
+DFS Remaining: 10989788631040 (10.00 TB)
+DFS Used%: 0.00%
+DFS Remaining%: 99.95%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Dec 20 10:59:01 SGT 2026
+Last Block Report: Sun Dec 20 10:53:30 SGT 2026
+Num of Blocks: 4
+
+
+[PASS] HDFS 存活 DataNode 数为 3
+[PASS] HDFS 已退出安全模式
+----- hdfs dfs -cat input -----
+hadoop hdfs hadoop yarn mapreduce
+hadoop namenode datanode hadoop
+hdfs yarn mapreduce wordcount hadoop
+namenode datanode journalnode zookeeper
+hadoop ha zookeeper journalnode zkfc
+hdfs ha namenode failover hadoop
+集群 运维 集群 hadoop hdfs 运维
+namenode standby active zookeeper hadoop[PASS] HDFS 输入文件内容与本地一致
+----- WordCount output -----
+Found 2 items
+-rw-r--r--   3 root supergroup          0 2026-12-20 10:56 /exam/wordcount/output/_SUCCESS
+-rw-r--r--   3 root supergroup        155 2026-12-20 10:56 /exam/wordcount/output/part-r-00000
+active	1
+datanode	2
+failover	1
+ha	2
+hadoop	9
+hdfs	4
+journalnode	2
+mapreduce	2
+namenode	4
+standby	1
+wordcount	1
+yarn	2
+zkfc	1
+zookeeper	3
+运维	2
+集群	2
+[PASS] WordCount 生成 _SUCCESS
+[PASS] part-r-00000 含 hadoop=9
+[PASS] part-r-00000 含 集群=2
+[PASS] HDFS 文件副本因子为 3
+----- fsck -----
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Foutput
+FSCK started by root (auth:SIMPLE) from /172.30.0.10 for path /exam/wordcount/output at Sun Dec 20 10:59:53 SGT 2026
+
+/exam/wordcount/output <dir>
+/exam/wordcount/output/_SUCCESS 0 bytes, replicated: replication=3, 0 block(s):  OK
+
+/exam/wordcount/output/part-r-00000 155 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-420897926-172.30.0.10-1797735025041:blk_1073741832_1008 len=155 Live_repl=3  [DatanodeInfoWithStorage[172.30.0.12:9866,DS-0bde570f-7047-492f-a1dc-787dfdeb739b,DISK], DatanodeInfoWithStorage[172.30.0.11:9866,DS-d99fa197-2da8-4644-b1a2-a9ef5d478872,DISK], DatanodeInfoWithStorage[172.30.0.10:9866,DS-ee98b46e-de3f-4064-a04c-bd4c51e89d5f,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	155 B
+ Total files:	2
+ Total blocks (validated):	1 (avg. block size 155 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 10:59:53 SGT 2026 in 5 milliseconds
+
+
+The filesystem under path '/exam/wordcount/output' is HEALTHY
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Foutput
+[PASS] fsck 报告 HEALTHY
+Connecting to namenode via http://master:9870/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fexam%2Fwordcount%2Foutput
+[PASS] fsck 平均副本数 3.0
+----- yarn node -list -all -----
+Total Nodes:3
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+    master:44745	        RUNNING	      master:8042	                           0
+   worker2:42037	        RUNNING	     worker2:8042	                           0
+   worker1:45749	        RUNNING	     worker1:8042	                           0
+[PASS] YARN 3 个 RUNNING 节点
+===== 结果：PASS=20 FAIL=0 =====

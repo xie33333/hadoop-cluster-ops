@@ -1,0 +1,30 @@
+[root@worker2 ~]# ls -lh /data/hadoop/namesecondary/current/; echo '--- SNN log ---'; grep -E 'Checkpoint|checkpoint' /data/hadoop/logs/hadoop-root-secondarynamenode-worker2.log | tail -6
+total 96K
+-rw-r--r-- 1 root root  215 Dec 20 11:08 VERSION
+-rw-r--r-- 1 root root  672 Dec 20 10:54 edits_0000000000000000003-0000000000000000011
+-rw-r--r-- 1 root root 4.1K Dec 20 10:55 edits_0000000000000000012-0000000000000000052
+-rw-r--r-- 1 root root 7.3K Dec 20 10:56 edits_0000000000000000053-0000000000000000105
+-rw-r--r-- 1 root root 1.3K Dec 20 10:57 edits_0000000000000000106-0000000000000000114
+-rw-r--r-- 1 root root   42 Dec 20 10:58 edits_0000000000000000115-0000000000000000116
+-rw-r--r-- 1 root root   42 Dec 20 10:59 edits_0000000000000000117-0000000000000000118
+-rw-r--r-- 1 root root   42 Dec 20 11:00 edits_0000000000000000119-0000000000000000120
+-rw-r--r-- 1 root root   42 Dec 20 11:01 edits_0000000000000000121-0000000000000000122
+-rw-r--r-- 1 root root   42 Dec 20 11:02 edits_0000000000000000127-0000000000000000128
+-rw-r--r-- 1 root root 2.9K Dec 20 11:03 edits_0000000000000000129-0000000000000000156
+-rw-r--r-- 1 root root 7.3K Dec 20 11:04 edits_0000000000000000157-0000000000000000209
+-rw-r--r-- 1 root root  791 Dec 20 11:05 edits_0000000000000000210-0000000000000000214
+-rw-r--r-- 1 root root 3.5K Dec 20 11:06 edits_0000000000000000215-0000000000000000249
+-rw-r--r-- 1 root root 7.3K Dec 20 11:07 edits_0000000000000000250-0000000000000000302
+-rw-r--r-- 1 root root  791 Dec 20 11:08 edits_0000000000000000303-0000000000000000307
+-rw-r--r-- 1 root root 2.6K Dec 20 11:07 fsimage_0000000000000000302
+-rw-r--r-- 1 root root   62 Dec 20 11:07 fsimage_0000000000000000302.md5
+-rw-r--r-- 1 root root 2.6K Dec 20 11:08 fsimage_0000000000000000307
+-rw-r--r-- 1 root root   62 Dec 20 11:08 fsimage_0000000000000000307.md5
+--- SNN log ---
+2026-12-20 11:06:52,945 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 11:06:53,110 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2502
+2026-12-20 11:07:53,227 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 11:07:53,395 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2660
+2026-12-20 11:08:53,489 INFO org.apache.hadoop.hdfs.server.namenode.Checkpointer: Checkpointer about to load edits from 1 stream(s).
+2026-12-20 11:08:53,608 WARN org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Checkpoint done. New Image Size: 2561
+[root@worker2 ~]# 

@@ -1,0 +1,11 @@
+[root@master ~]# hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|Dead datanodes|Hostname:'; echo '--- fsck ---'; hdfs fsck /exam/wordcount/input/sample.txt -files -blocks -locations 2>&1 | grep -E 'Under-replicated|Average block replication|HEALTHY'
+Live datanodes (3):
+Hostname: master
+Hostname: worker1
+Hostname: worker2
+--- fsck ---
+Status: HEALTHY
+ Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	3.0
+The filesystem under path '/exam/wordcount/input/sample.txt' is HEALTHY
+[root@master ~]# 

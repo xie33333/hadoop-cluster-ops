@@ -1,0 +1,4 @@
+[root@worker1 ~]# jps -l | grep -v Jps
+47266 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+37784 org.apache.hadoop.hdfs.server.datanode.DataNode
+[root@worker1 ~]# 

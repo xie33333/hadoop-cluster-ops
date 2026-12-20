@@ -1,0 +1,6 @@
+[root@master ~]# hdfs dfs -rm -r -f -skipTrash /exam/wordcount/output >/dev/null 2>&1; hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar wordcount /exam/wordcount/input /exam/wordcount/output; echo "exit_code=$?"; hdfs dfs -ls -h /exam/wordcount/output
+exit_code=0
+Found 2 items
+-rw-r--r--   3 root supergroup          0 2026-12-20 11:07 /exam/wordcount/output/_SUCCESS
+-rw-r--r--   3 root supergroup        155 2026-12-20 11:07 /exam/wordcount/output/part-r-00000
+[root@master ~]# 

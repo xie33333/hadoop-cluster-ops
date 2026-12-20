@@ -1,0 +1,8 @@
+hadoop hdfs hadoop yarn mapreduce
+hadoop namenode datanode hadoop
+hdfs yarn mapreduce wordcount hadoop
+namenode datanode journalnode zookeeper
+hadoop ha zookeeper journalnode zkfc
+hdfs ha namenode failover hadoop
+集群 运维 集群 hadoop hdfs 运维
+namenode standby active zookeeper hadoop

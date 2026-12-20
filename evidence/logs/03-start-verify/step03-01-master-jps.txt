@@ -1,0 +1,7 @@
+[root@master ~]# jps -l | grep -v Jps
+42272 org.apache.hadoop.yarn.server.resourcemanager.ResourceManager
+44727 org.apache.hadoop.yarn.server.nodemanager.NodeManager
+23756 org.apache.hadoop.hdfs.server.namenode.NameNode
+36046 org.apache.hadoop.hdfs.server.datanode.DataNode
+53502 org.apache.hadoop.mapreduce.v2.hs.JobHistoryServer
+[root@master ~]# 

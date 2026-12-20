@@ -1,0 +1,14 @@
+[root@master ~]# for h in master worker1 worker2; do echo "=== $h ==="; ssh -o BatchMode=yes $h 'hostname -I; java -version 2>&1 | head -1; echo JAVA_HOME=$JAVA_HOME'; done
+=== master ===
+172.30.0.10 
+openjdk version "11.0.14.1" 2022-02-08
+JAVA_HOME=
+=== worker1 ===
+172.30.0.11 
+openjdk version "11.0.14.1" 2022-02-08
+JAVA_HOME=
+=== worker2 ===
+172.30.0.12 
+openjdk version "11.0.14.1" 2022-02-08
+JAVA_HOME=
+[root@master ~]# 

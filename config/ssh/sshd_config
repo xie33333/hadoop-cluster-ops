@@ -1,0 +1,17 @@
+# 实验镜像专用 sshd 配置：仅允许 root 公钥登录，关闭 DNS 反查以加快容器内 SSH
+Port 22
+Protocol 2
+ListenAddress 0.0.0.0
+PermitRootLogin yes
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UseDNS no
+GSSAPIAuthentication no
+StrictModes yes
+MaxStartups 30:30:100
+MaxSessions 20
+PrintMotd no
+Subsystem sftp internal-sftp

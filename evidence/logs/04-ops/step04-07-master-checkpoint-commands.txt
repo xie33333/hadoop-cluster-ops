@@ -1,0 +1,7 @@
+[root@master ~]# hdfs dfsadmin -rollEdits; hdfs dfsadmin -safemode enter; hdfs dfsadmin -saveNamespace; hdfs dfsadmin -safemode leave
+Successfully rolled edit logs.
+New segment starts at txid 310
+Safe mode is ON
+Save namespace successful
+Safe mode is OFF
+[root@master ~]# 

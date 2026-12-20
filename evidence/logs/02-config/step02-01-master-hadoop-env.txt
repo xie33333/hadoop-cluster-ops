@@ -1,0 +1,30 @@
+[root@master ~]# grep -vE '^\s*#|^\s*$' /opt/hadoop/etc/hadoop/hadoop-env.sh
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+export HADOOP_HOME=/opt/hadoop
+export HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+export HADOOP_MAPRED_HOME=/opt/hadoop
+export HADOOP_COMMON_HOME=/opt/hadoop
+export HADOOP_HDFS_HOME=/opt/hadoop
+export HADOOP_YARN_HOME=/opt/hadoop
+export PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
+export HADOOP_LOG_DIR=/data/hadoop/logs
+export HADOOP_PID_DIR=/data/hadoop/run
+export HADOOP_IDENT_STRING=root
+export HADOOP_ROOT_LOGGER=WARN,console
+export HDFS_NAMENODE_USER=root
+export HDFS_DATANODE_USER=root
+export HDFS_SECONDARYNAMENODE_USER=root
+export HDFS_JOURNALNODE_USER=root
+export HDFS_ZKFC_USER=root
+export YARN_RESOURCEMANAGER_USER=root
+export YARN_NODEMANAGER_USER=root
+export MAPRED_HISTORYSERVER_USER=root
+export HDFS_NAMENODE_OPTS="-Xms128m -Xmx256m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export HDFS_DATANODE_OPTS="-Xms64m -Xmx192m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export HDFS_SECONDARYNAMENODE_OPTS="-Xms64m -Xmx128m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export HDFS_JOURNALNODE_OPTS="-Xms64m -Xmx128m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export HDFS_ZKFC_OPTS="-Xms32m -Xmx64m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export YARN_RESOURCEMANAGER_OPTS="-Xms128m -Xmx256m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export YARN_NODEMANAGER_OPTS="-Xms64m -Xmx192m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+export MAPRED_HISTORYSERVER_OPTS="-Xms64m -Xmx128m -XX:+UseSerialGC -Djava.net.preferIPv4Stack=true"
+[root@master ~]# 
