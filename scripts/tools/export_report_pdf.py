@@ -322,8 +322,8 @@ def build_html(md_text: str) -> str:
   <div class="cover-meta">
     <p><span class="label">课程：</span>大数据技术基础</p>
     <p><span class="label">项目：</span>期末考试综合项目（40 分）</p>
-    <p><span class="label">姓名：</span>________________</p>
-    <p><span class="label">学号：</span>________________</p>
+    <p><span class="label">姓名：</span>顾凤浩</p>
+    <p><span class="label">学号：</span>f24016423</p>
     <p><span class="label">日期：</span>2026 年 12 月 20 日</p>
   </div>
   <div class="cover-note">技术报告 · 含 64 张带编号的过程证据截图 · 配套 Git 仓库与一键复现脚本</div>
