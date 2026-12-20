@@ -3,7 +3,7 @@
 课程期末考试综合项目：在统一的三节点集群上完成 Hadoop 部署、功能验证、运维验证与拓展提升。
 **基础任务 70 分 + 拓展提升（高可用增强 12 + 容器化部署 8 + 工程化与可复现 4）**，全部脚本、配置模板、证据与报告可复现。
 
-- 技术报告：[`report/技术报告.md`](report/技术报告.md)
+- 技术报告：[`report/技术报告.md`](report/技术报告.md) ｜ PDF 版：[`report/技术报告.pdf`](report/技术报告.pdf)
 - 过程证据包：[`evidence/screenshots/`](evidence/screenshots/)（按任务分目录，文件名含步骤号与节点名；索引见 `evidence/screenshots/index.json`）
 - 原始命令日志：[`evidence/logs/`](evidence/logs/)
 
@@ -78,6 +78,7 @@ hadoop-cluster-ops/
 │       ├── capture_ha.py            # HA 阶段全量证据采集
 │       ├── node_exec_helper.sh      # 统一节点命令入口
 │       ├── web_shot.sh              # headless Chromium 访问 Web UI
+│       ├── export_report_pdf.py     # Markdown 报告 → A4 PDF（WeasyPrint）
 │       ├── ns_proc_sync.sh          # NS 后端虚拟 /proc 同步
 │       └── build_ns_rootfs.sh       # NS 后端根文件系统模板（仅受限沙箱）
 ├── data/sample.txt                  # WordCount 输入样例（含中文词）
@@ -85,7 +86,9 @@ hadoop-cluster-ops/
 │   ├── screenshots/{01-env,02-config,03-start-verify,04-ops,05-ha,06-container}/
 │   ├── screenshots/index.json       # 截图编号/文件/节点/命令/说明索引
 │   └── logs/                        # 原始命令回显与验证日志
-├── report/技术报告.md
+├── report/
+│   ├── 技术报告.md
+│   └── 技术报告.pdf                 # 57 页 A4，含封面、页码目录与全部截图
 └── build/                           # 仅 .gitkeep 入库；大安装包不入库，由 build.sh 校验/下载
 ```
 
@@ -123,6 +126,9 @@ bash scripts/08-verify-ha.sh         # 期望 PASS=12 FAIL=0
 python3 scripts/tools/capture_base.py
 # 切到 HA 并启动集群后：
 python3 scripts/tools/capture_ha.py
+
+# 5) （可选）重新导出 PDF 报告（需 python3-markdown、weasyprint 与 Noto CJK 字体）
+python3 scripts/tools/export_report_pdf.py
 ```
 
 > 证据采集顺序：BASE 阶段运行 `capture_base.py`，HA 阶段运行 `capture_ha.py`。
