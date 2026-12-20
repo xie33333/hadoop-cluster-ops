@@ -1,27 +1,7 @@
 [root@vefaas-wg260eey-uox6xkqhob-dcjit800di1lcluukm6g-sandbox hadoop-cluster-ops]# git log --oneline --decorate; echo '--- status ---'; git status --short
-d6924c5 (HEAD -> main) feat(base): 三节点 Hadoop 3.3.6 部署脚本、基础功能/运维验证与证据
+e630c62 (HEAD -> main) docs(report): 技术报告、README 与受限环境 rootfs 构建脚本
+d318278 feat(ha): ZooKeeper/JournalNode/ZKFC 自动切换、运维证据与受限环境运行后端
+d6924c5 feat(base): 三节点 Hadoop 3.3.6 部署脚本、基础功能/运维验证与证据
 --- status ---
- M config/ssh/sshd_config
- M evidence/screenshots/index.json
- M scripts/00-provision-nodes.sh
- M scripts/02-start-cluster.sh
- M scripts/06-init-ha.sh
- M scripts/08-verify-ha.sh
- M scripts/lib/common.sh
- M scripts/tools/capture.py
-?? .dockerignore
-?? .gitignore
-?? build/
-?? evidence/logs/05-ha/
-?? evidence/logs/06-container/
-?? evidence/logs/init-ha-bootstrap-standby.log
-?? evidence/logs/init-ha-format-nn1.log
-?? evidence/logs/init-ha-formatzk.log
-?? evidence/logs/verify-basic-ha.log
-?? evidence/logs/verify-ha.log
-?? evidence/logs/wordcount-ha.log
-?? evidence/logs/wordcount-result-ha.txt
-?? evidence/screenshots/05-ha/
-?? evidence/screenshots/06-container/
-?? scripts/tools/capture_ha.py
+?? evidence/screenshots/06-container/step06-04-host-git-log.png
 [root@vefaas-wg260eey-uox6xkqhob-dcjit800di1lcluukm6g-sandbox hadoop-cluster-ops]# 

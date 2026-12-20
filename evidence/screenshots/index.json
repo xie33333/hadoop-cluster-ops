@@ -698,9 +698,9 @@
     "file": "evidence/screenshots/06-container/step06-04-host-git-log.png",
     "log": "evidence/logs/06-container/step06-04-host-git-log.txt",
     "node": "host",
-    "caption": "Git 提交记录与工作区状态",
+    "caption": "Git 提交记录与工作区状态（分阶段提交：base → HA → 报告/README）",
     "command": "git log --oneline --decorate; echo '--- status ---'; git status --short",
     "exit_code": 0,
-    "captured_at": "2026-12-20 11:56:56"
+    "captured_at": "2026-12-20 12:01:41"
   }
 ]
